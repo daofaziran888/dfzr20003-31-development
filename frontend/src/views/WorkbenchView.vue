@@ -15,6 +15,12 @@
         <button v-if="showHeritageChainButton" class="btn accent" data-testid="heritage-chain" type="button" @click="loadHeritageChain">
           传承链追溯
         </button>
+        <button v-if="meta.key === 'ip_right'" class="btn accent" data-testid="tour-filter-toggle" type="button" @click="showTourFilter = !showTourFilter">
+          巡展期限过滤
+        </button>
+        <button v-if="meta.key === 'exhibition'" class="btn accent" data-testid="tour-coordinate-toggle" type="button" @click="showTourCoordinate = !showTourCoordinate">
+          巡展许可协调
+        </button>
       </div>
     </header>
 
@@ -95,6 +101,10 @@
       <span v-if="crossRefInfo" class="cross-ref-info">{{ crossRefInfo }}</span>
     </footer>
 
+    <!-- 巡展许可面板：知识产权页筛查可借作品，展览策划页协调预配与回执 -->
+    <TourFilterPanel v-if="showTourFilter && meta.key === 'ip_right'" />
+    <TourCoordinatePanel v-if="showTourCoordinate && meta.key === 'exhibition'" />
+
     <!-- 跨模块传承链面板 -->
     <aside v-if="showHeritagePanel" class="heritage-panel" data-testid="heritage-panel">
       <div class="panel-head">
@@ -131,6 +141,8 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import { fetchJson } from '@/api/client'
+import TourCoordinatePanel from '@/components/TourCoordinatePanel.vue'
+import TourFilterPanel from '@/components/TourFilterPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
@@ -151,6 +163,10 @@ const chainLoading = ref(false)
 const chainError = ref('')
 const chainNodes = ref<any[]>([])
 const chainEdges = ref<any[]>([])
+
+// 巡展许可面板
+const showTourFilter = ref(false)
+const showTourCoordinate = ref(false)
 
 const showHeritageChainButton = computed(() =>
   ['skill_card', 'artisan'].includes(meta.key)

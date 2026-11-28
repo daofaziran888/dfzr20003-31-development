@@ -91,6 +91,12 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .chain-edges { margin-top: 8px; padding: 8px 12px; background: #fff; border: 1px dashed var(--border); border-radius: 6px; }
 .edge-item { font-size: 12px; color: var(--muted); padding: 2px 0; }
 .cross-ref-info { color: #059669; }
+/* 巡展许可面板 */
+.tour-panel { margin-top: 16px; }
+.tour-panel .data-table { margin-bottom: 12px; }
+.tour-hint { font-size: 12px; color: var(--muted); }
+.tour-section-title { margin: 12px 0 8px; font-size: 13px; color: #374151; }
+.tour-modify-title { font-size: 12px; color: #374151; align-self: center; }
 .btn.accent { background: #7c3aed; border-color: #7c3aed; color: #fff; }
 .status-legend { display: flex; gap: 16px; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .legend-item { display: inline-block; }
